@@ -1,0 +1,6 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { SearchX } from "lucide-react";
+import Button from "./button.js";
+export default function EmptyState({ title = "No stays match your search", description = "Try another destination, fewer guests or a different type of place.", actionLabel = "Clear destination", onAction, }) {
+    return (_jsxs("div", { "data-hexby-source": "empty-state:16:5", className: "flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center", children: [_jsx("span", { "data-hexby-source": "empty-state:17:7", className: "flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500", children: _jsx(SearchX, { className: "h-6 w-6" }) }), _jsx("h3", { "data-hexby-source": "empty-state:20:7", className: "mt-4 text-lg font-semibold text-slate-900", children: title }), _jsx("p", { "data-hexby-source": "empty-state:21:7", className: "mt-1 max-w-sm text-sm text-slate-600", children: description }), onAction && (_jsx("div", { "data-hexby-source": "empty-state:23:9", className: "mt-5", children: _jsx(Button, { variant: "secondary", onClick: onAction, children: actionLabel }) }))] }));
+}

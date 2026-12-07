@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "title": "Travel booking website",
+  "brief": "A website for travel booking. The person asked: \"Create a website for travel booking\". No further details given. Plan: a home page with a search for stays/flights and featured destinations, a search results page with filters, and a booking/checkout page.",
+  "screens": [
+    {
+      "id": "button",
+      "name": "Button",
+      "kind": "component",
+      "path": "components/ui"
+    },
+    {
+      "id": "text-field",
+      "name": "Text field",
+      "kind": "component",
+      "path": "components/forms"
+    },
+    {
+      "id": "search-bar",
+      "name": "Search bar",
+      "kind": "component",
+      "path": "components/search"
+    },
+    {
+      "id": "stay-photo",
+      "name": "Stay photo",
+      "kind": "component",
+      "path": "components/media"
+    },
+    {
+      "id": "amenity-badge",
+      "name": "Amenity badge",
+      "kind": "component",
+      "path": "components/ui"
+    },
+    {
+      "id": "stay-card",
+      "name": "Stay card",
+      "kind": "component",
+      "path": "components/cards"
+    },
+    {
+      "id": "destination-card",
+      "name": "Destination card",
+      "kind": "component",
+      "path": "components/cards"
+    },
+    {
+      "id": "section-heading",
+      "name": "Section heading",
+      "kind": "component",
+      "path": "components/ui"
+    },
+    {
+      "id": "site-header",
+      "name": "Site header",
+      "kind": "component",
+      "path": "components/navigation"
+    },
+    {
+      "id": "site-footer",
+      "name": "Site footer",
+      "kind": "component",
+      "path": "components/navigation"
+    },
+    {
+      "id": "home",
+      "name": "Home"
+    },
+    {
+      "id": "filter-chip",
+      "name": "Filter chip",
+      "kind": "component",
+      "path": "components/filters"
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "kind": "component",
+      "path": "components/feedback"
+    },
+    {
+      "id": "booking-summary",
+      "name": "Booking summary",
+      "kind": "component",
+      "path": "components/cards"
+    },
+    {
+      "id": "search-results",
+      "name": "Search results"
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout"
+    }
+  ],
+  "notes": [],
+  "parts": []
+}

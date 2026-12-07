@@ -1,0 +1,23 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from "react";
+import SiteHeader from "./site-header.js";
+import SiteFooter from "./site-footer.js";
+import SearchBar, { useSearch, setSearch, nightsBetween, formatDate } from "./search-bar.js";
+import StayCard, { stays, stayTypes } from "./stay-card.js";
+import FilterChip from "./filter-chip.js";
+import EmptyState from "./empty-state.js";
+export default function SearchResults() {
+    const s = useSearch();
+    const [type, setType] = useState("All");
+    const [sort, setSort] = useState("recommended");
+    const q = s.destination.trim().toLowerCase();
+    const matching = stays.filter((st) => (!q || [st.city, st.country, st.area, st.name].some((f) => f.toLowerCase().includes(q))) &&
+        st.sleeps >= s.guests);
+    const filtered = matching.filter((st) => type === "All" || st.type === type);
+    const results = sort === "recommended"
+        ? filtered
+        : [...filtered].sort((a, b) => (sort === "price-asc" ? a.nightly - b.nightly : b.nightly - a.nightly));
+    const nights = nightsBetween(s.checkIn, s.checkOut);
+    const place = s.destination.trim() || "all destinations";
+    return (_jsxs("div", { "data-hexby-source": "search-results:33:5", className: "min-h-screen bg-slate-50 text-slate-900", children: [_jsx(SiteHeader, { current: "search-results" }), _jsx("div", { "data-hexby-source": "search-results:36:7", className: "border-b border-slate-200 bg-white", children: _jsx("div", { "data-hexby-source": "search-results:37:9", className: "mx-auto max-w-6xl px-4 py-5 sm:px-6", children: _jsx(SearchBar, { variant: "compact" }, `${s.destination}|${s.checkIn}|${s.checkOut}|${s.guests}`) }) }), _jsxs("main", { "data-hexby-source": "search-results:42:7", className: "mx-auto max-w-6xl px-4 py-8 sm:px-6", children: [_jsxs("div", { "data-hexby-source": "search-results:43:9", className: "flex flex-col gap-1", children: [_jsxs("h1", { "data-hexby-source": "search-results:44:11", className: "text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl", children: [results.length, " ", results.length === 1 ? "stay" : "stays", " in ", place] }), _jsxs("p", { "data-hexby-source": "search-results:47:11", className: "text-sm text-slate-500", children: [formatDate(s.checkIn), " \u2013 ", formatDate(s.checkOut), " \u00B7 ", nights, " ", nights === 1 ? "night" : "nights", " \u00B7 ", s.guests, " ", s.guests === 1 ? "guest" : "guests"] })] }), _jsxs("div", { "data-hexby-source": "search-results:53:9", className: "mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between", children: [_jsxs("div", { "data-hexby-source": "search-results:54:11", className: "flex flex-wrap gap-2", role: "group", "aria-label": "Type of place", children: [_jsx(FilterChip, { label: "All", count: matching.length, active: type === "All", onClick: () => setType("All") }), stayTypes.map((t) => (_jsx(FilterChip, { label: t, count: matching.filter((st) => st.type === t).length, active: type === t, onClick: () => setType(t) }, t)))] }), _jsxs("label", { "data-hexby-source": "search-results:66:11", className: "flex items-center gap-2 text-sm text-slate-600", children: ["Sort by", _jsxs("select", { "data-hexby-source": "search-results:68:13", value: sort, onChange: (e) => setSort(e.target.value), className: "h-9 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-800 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100", children: [_jsx("option", { "data-hexby-source": "search-results:73:15", value: "recommended", children: "Recommended" }), _jsx("option", { "data-hexby-source": "search-results:74:15", value: "price-asc", children: "Price: low to high" }), _jsx("option", { "data-hexby-source": "search-results:75:15", value: "price-desc", children: "Price: high to low" })] })] })] }), _jsx("div", { "data-hexby-source": "search-results:80:9", className: "mt-6 space-y-4", children: results.length > 0 ? (results.map((st) => _jsx(StayCard, { stay: st, layout: "row" }, st.id))) : matching.length > 0 ? (_jsx(EmptyState, { title: `No ${type.toLowerCase()} stays here`, description: "Other types of place are available for these dates.", actionLabel: "Show all types", onAction: () => setType("All") })) : (_jsx(EmptyState, { title: "No stays match your search", description: `Nothing in “${s.destination || "anywhere"}” sleeps ${s.guests} ${s.guests === 1 ? "guest" : "guests"}. Try another destination or fewer guests.`, actionLabel: "Search all destinations", onAction: () => setSearch({ destination: "" }) })) })] }), _jsx(SiteFooter, {})] }));
+}
